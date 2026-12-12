@@ -34,5 +34,70 @@ export const day1 = {
 				{ text: ' comes into play later.' },
 			],
 		},
+		{
+			type: 'multiple-choice',
+			question: 'What happens when a parent component renders again?',
+			options: [
+				'All child components are automatically skipped.',
+				'Child components are generally called again unless an optimization applies.',
+				'Only child components with changed props are rendered.',
+				'React always performs a full browser reload.',
+			],
+			answer:
+				'Child components are generally called again unless an optimization applies.',
+			explanation:
+				'A parent re-render normally causes child components to be called again. React.memo can prevent unnecessary calls when props are unchanged.',
+		},
+		{
+			type: 'multiple-choice',
+			question: 'What is true about props in React?',
+			options: [
+				'They can be changed directly.',
+				'They are read-only.',
+				'They are always strings.',
+				'They can only be used between two components.',
+			],
+			answer: 'They are read-only.',
+			explanation:
+				'Props are read-only. A child component must not mutate them.',
+		},
+		{
+			type: 'multiple-choice',
+			question: 'Which statement about JSX is correct?',
+			options: [
+				'JSX is normal HTML.',
+				'JSX does not allow JavaScript expressions.',
+				'JavaScript expressions can be embedded with curly braces.',
+				'JSX only works with TypeScript.',
+			],
+			answer: 'JavaScript expressions can be embedded with curly braces.',
+			explanation: 'You can use {} to embed JavaScript expressions in JSX.',
+		},
+		{
+			type: 'multiple-choice',
+			question: 'When can you call a React Hook?',
+			options: [
+				'Inside any function.',
+				'Inside if blocks.',
+				'At the top level of a function component or custom Hook.',
+				'Inside loops.',
+			],
+			answer: 'At the top level of a function component or custom Hook.',
+			explanation:
+				'Hooks must be called at the top level so their call order remains stable.',
+		},
+		{
+			type: 'multiple-choice',
+			question: 'What is children?',
+			options: [
+				'A special React Hook.',
+				'A special prop that represents content between component tags.',
+				'A React lifecycle method.',
+				'A state management tool.',
+			],
+			answer: 'A special prop that represents content between component tags.',
+			explanation:
+				'children enables component composition and contains the content passed between opening and closing component tags.',
+		},
 	],
 };
