@@ -40,11 +40,10 @@ function App() {
 	return (
 		<main className='app-shell'>
 			<div className='daily-layout'>
-				<header className='picker-header'>
-					<div>
-						<h1 className='eyebrow'>React 🌉 Daily Pages</h1>
-					</div>
-
+				<div className='header-layout'>
+					<header className='picker-header'>
+						<h1 className='eyebrow'>React 🌉 Daily Pages</h1>{' '}
+					</header>
 					<div ref={autocompleteRef} className='autocomplete'>
 						<input
 							id='page-search'
@@ -57,6 +56,7 @@ function App() {
 							placeholder='Type or choose an option...'
 							autoComplete='off'
 						/>
+						<button onClick={() => setQuery('')}>Reset</button>
 						{isOpen && (
 							<ul className='suggestions' role='listbox'>
 								{filteredPages.length ? (
@@ -76,7 +76,7 @@ function App() {
 							</ul>
 						)}
 					</div>
-				</header>
+				</div>
 
 				<section className='page-card' key={selectedPage.id}>
 					<div className='page-number'>{selectedPage.id}</div>

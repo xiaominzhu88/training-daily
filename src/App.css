@@ -13,6 +13,11 @@
 .daily-layout {
 	width: min(760px, 100%);
 }
+.header-layout {
+	display: flex;
+	flex-direction: column;
+	align-items: baseline;
+}
 
 .picker-header {
 	display: flex;
@@ -39,7 +44,10 @@
 
 .autocomplete {
 	position: relative;
-	width: min(300px, 100%);
+	display: flex;
+	gap: 24px;
+	margin-bottom: 24px;
+	width: 100%;
 }
 
 .autocomplete label {
