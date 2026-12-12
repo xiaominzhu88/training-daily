@@ -1,6 +1,6 @@
-export const day1 = {
-	id: '1',
-	label: 'Day 1 — State and Rendering',
+export const day2 = {
+	id: '2',
+	label: 'Day 2 — State and Rendering',
 	description:
 		'A component should not only display data but also respond to changes. In React, this is achieved through state and rendering.',
 	content: [

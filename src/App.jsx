@@ -42,7 +42,7 @@ function App() {
 			<div className='daily-layout'>
 				<header className='picker-header'>
 					<div>
-						<h1 className='eyebrow'>Daily Pages</h1>
+						<h1 className='eyebrow'>React 🌉 Daily Pages</h1>
 					</div>
 
 					<div ref={autocompleteRef} className='autocomplete'>

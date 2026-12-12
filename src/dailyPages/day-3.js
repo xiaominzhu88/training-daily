@@ -1,6 +1,6 @@
-export const day2 = {
-	id: '2',
-	label: 'Day 2 — useState vs. useRef',
+export const day3 = {
+	id: '3',
+	label: 'Day 3 — useState vs. useRef',
 	description:
 		'useState vs. useRef: Managing State, Mutable Values and DOM References',
 	content: [
