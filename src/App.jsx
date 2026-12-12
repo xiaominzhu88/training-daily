@@ -42,12 +42,10 @@ function App() {
 			<div className='daily-layout'>
 				<header className='picker-header'>
 					<div>
-						<p className='eyebrow'>Daily Pages</p>
-						<h1>Today I Learned</h1>
+						<h1 className='eyebrow'>Daily Pages</h1>
 					</div>
 
 					<div ref={autocompleteRef} className='autocomplete'>
-						<label htmlFor='page-search'>Search DAILY</label>
 						<input
 							id='page-search'
 							value={query}
