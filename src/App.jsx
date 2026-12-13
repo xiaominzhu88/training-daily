@@ -110,27 +110,34 @@ function App() {
 												const showError = isWrong && selectedAnswer === option;
 
 												return (
-													<label key={optionIndex} className='radio-option'>
-														<input
-															type='radio'
-															name={`question-${quizKey}`}
-															value={option}
-															checked={selectedAnswer === option}
-															onChange={() =>
-																setQuizAnswers((answers) => ({
-																	...answers,
-																	[quizKey]: option,
-																}))
-															}
-														/>
-														<span>{option}</span>
+													<div>
+														<label key={optionIndex} className='radio-option'>
+															<input
+																type='radio'
+																name={`question-${quizKey}`}
+																value={option}
+																checked={selectedAnswer === option}
+																onChange={() =>
+																	setQuizAnswers((answers) => ({
+																		...answers,
+																		[quizKey]: option,
+																	}))
+																}
+															/>
+															<span>{option}</span>
+															{showCheck && (
+																<span className='correct-mark'>✅</span>
+															)}
+															{showError && (
+																<span className='correct-mark'>❌</span>
+															)}
+														</label>
 														{showCheck && (
-															<span className='correct-mark'>✅</span>
+															<p className='explanation'>
+																Correct! {block.explanation}
+															</p>
 														)}
-														{showError && (
-															<span className='correct-mark'>❌</span>
-														)}
-													</label>
+													</div>
 												);
 											})}
 										</fieldset>
