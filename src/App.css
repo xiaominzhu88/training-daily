@@ -11,7 +11,7 @@
 }
 
 .daily-layout {
-	width: min(760px, 100%);
+	width: min(1180px, 100%);
 }
 .header-layout {
 	display: flex;
@@ -113,7 +113,7 @@
 .page-card {
 	min-height: 360px;
 	display: grid;
-	grid-template-columns: 150px 1fr;
+	grid-template-columns: 180px 1fr;
 	align-items: center;
 	gap: 36px;
 	padding: 48px;
@@ -209,6 +209,7 @@
 	border-radius: 8px;
 	background: rgba(255, 255, 255, 0.045);
 	color: #d8dde8;
+	font-size: 1.05rem;
 	line-height: 1.7;
 	white-space: pre-line;
 }

@@ -149,9 +149,23 @@ function App() {
 										<p key={index} className='text-block'>
 											{block.parts.map((part, partIndex) =>
 												part.bold ? (
-													<strong key={partIndex}>{part.text}</strong>
+													<strong
+														key={partIndex}
+														style={
+															part.color ? { color: part.color } : undefined
+														}
+													>
+														{part.text}
+													</strong>
 												) : (
-													<span key={partIndex}>{part.text}</span>
+													<span
+														key={partIndex}
+														style={
+															part.color ? { color: part.color } : undefined
+														}
+													>
+														{part.text}
+													</span>
 												),
 											)}
 										</p>
