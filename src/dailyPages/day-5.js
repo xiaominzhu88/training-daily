@@ -370,7 +370,7 @@ function RegistrationForm() {
 
   const countries = ["Austria", "Germany", "Switzerland"];
 
-  const shape = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const shape = /^[^s@]+@[^s@]+\.[^s@]+$/;
 
   // Update form fields
   const handleChange = (e) => {
@@ -619,6 +619,12 @@ function RegistrationForm() {
   );
 }
       `,
+		},
+		{
+			type: 'image',
+			src: '/training-daily/images/day-5.png',
+			alt: 'Day 5',
+			caption: 'Day 5 — Events and Forms in React',
 		},
 		{
 			type: 'multiple-choice',

@@ -229,6 +229,30 @@
 	text-align: left;
 }
 
+.content-image {
+	width: 100%;
+	margin: 0;
+	padding: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.035);
+	max-width: 400px;
+}
+
+.content-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+
+.content-image figcaption {
+	margin-top: 10px;
+	color: #b7bdcb;
+	font-size: 0.9rem;
+	text-align: center;
+}
+
 .quiz-block {
 	margin: 0;
 	padding: 18px;

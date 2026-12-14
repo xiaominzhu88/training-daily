@@ -143,6 +143,16 @@ function App() {
 										</fieldset>
 									);
 								}
+								if (block.type === 'image') {
+									return (
+										<figure key={index} className='content-image'>
+											<img src={block.src} alt={block.alt ?? ''} />
+											{block.caption && (
+												<figcaption>{block.caption}</figcaption>
+											)}
+										</figure>
+									);
+								}
 
 								if (block.type === 'rich-text') {
 									return (
