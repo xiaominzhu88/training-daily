@@ -1,3 +1,5 @@
+import day5Image from '../assets/day-5.png';
+
 export const day5 = {
 	id: '5',
 	label: 'Day 5 — Events and Forms in React',
@@ -622,7 +624,7 @@ function RegistrationForm() {
 		},
 		{
 			type: 'image',
-			src: '/training-daily/images/day-5.png',
+			src: day5Image,
 			alt: 'Day 5',
 			caption: 'Day 5 — Events and Forms in React',
 		},
