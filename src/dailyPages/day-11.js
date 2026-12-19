@@ -1,5 +1,3 @@
-import day9Image from '../assets/day-9.png';
-
 export const day11 = {
 	id: '11',
 	label: 'Day 11 — Performance Optimization',
