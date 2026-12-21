@@ -1,4 +1,5 @@
 import day16Image from '../assets/day-16.png';
+import day16ProductImage from '../assets/day-16-products-pattern.png';
 
 export const day16 = {
 	id: '16',
@@ -316,6 +317,287 @@ const result = useMemo(() => {
     .sort((a, b) => a.price - b.price);
 }, [products, minPrice]);
 `,
+		},
+		{
+			type: 'rich-text',
+			parts: [
+				{ text: 'Build a Product Explorer\n', bold: true, color: '#28d863' },
+				{
+					text: 'Implement a complete product search, filtering, sorting and pagination feature.',
+				},
+			],
+		},
+		{
+			type: 'code',
+			language: 'jsx',
+			value: `// Dataset:
+export const products = [
+  { id: 1, name: "MacBook Pro", price: 2200, category: "Tech", stock: 5 },
+  { id: 2, name: "Wireless Mouse", price: 45, category: "Tech", stock: 20 },
+  { id: 3, name: "Office Desk", price: 350, category: "Furniture", stock: 0 },
+  { id: 4, name: "Ergonomic Chair", price: 450, category: "Furniture", stock: 8 },
+  { id: 5, name: "Standing Desk", price: 550, category: "Furniture", stock: 3 },
+  { id: 6, name: "Monitor", price: 320, category: "Tech", stock: 15 },
+  { id: 7, name: "Laptop Stand", price: 75, category: "Tech", stock: 7 }
+];`,
+		},
+		{
+			type: 'text',
+			value: `Requirements 
+🦋 Search
+- Controlled input.
+- Case-insensitive search.
+- Ignore leading and trailing spaces.
+
+🦋 Filtering
+- Category: All, Tech, Furniture.
+- Minimum price.
+- Maximum price.
+- In-stock only.
+All filters must work together.
+
+🦋 Sorting
+- Default order.
+- Price ascending.
+- Price descending.
+- Name A–Z.
+- Name Z–A.
+Never mutate the original array.
+
+🦋 Pagination
+- Four products per page.
+- Previous and Next buttons.
+- Current page and total pages.
+- Reset page when filters change.
+- Prevent invalid page numbers.
+
+🦋 UI
+- Empty-results message.
+- Result count.
+- Clear-filters button.
+- Correct disabled states for pagination.`,
+		},
+		{
+			type: 'code',
+			language: 'jsx',
+			value: `// 👀 Think about this architecture 
+ProductExplorer/
+  ProductExplorer.jsx
+  useProductExplorer.js
+  ProductList.jsx
+  ProductCard.jsx
+  FilterControls.jsx
+  Pagination.jsx`,
+		},
+		{
+			type: 'image',
+			src: day16ProductImage,
+			alt: 'Day 16 products pattern ',
+			caption: 'A product explorer implementation',
+		},
+		{
+			type: 'code',
+			language: 'jsx',
+			value: `// custom hook
+const useProductExplorer = (products) => {
+  const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const pageSize = 5;
+
+  const handleChange = (e) => {
+    setSearch(e.target.value);
+    setCurrentPage(1);
+  };
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((p) =>
+      p.name.toLowerCase().includes(search.toLowerCase())
+    );
+  }, [products, search]);
+
+  const totalPages = Math.ceil(
+    filteredProducts.length / pageSize
+  );
+
+  const paginatedProducts = useMemo(() => {
+    const startIndex = (currentPage - 1) * pageSize;
+
+    return filteredProducts.slice(
+      startIndex,
+      startIndex + pageSize
+    );
+  }, [filteredProducts, currentPage]);
+
+  const clear = () => {
+    setSearch("");
+    setCurrentPage(1);
+  };
+
+  return {
+    handleChange,
+    search,
+    clear,
+    paginatedProducts,
+    currentPage,
+    totalPages,
+    setCurrentPage,
+    filteredProducts,
+  };
+};`,
+		},
+		{
+			type: 'code',
+			language: 'jsx',
+			value: `// Pagination component
+const Pagination = ({
+  currentPage,
+  totalPages,
+  setCurrentPage,
+}) => {
+  return (
+    <div>
+      <button
+        disabled={currentPage === 1}
+        onClick={() => setCurrentPage(p => p - 1)}
+      >
+        Previous
+      </button>
+
+      <span>
+        {currentPage} / {totalPages}
+      </span>
+
+      <button
+        disabled={currentPage === totalPages || totalPages === 0}
+        onClick={() => setCurrentPage(p => p + 1)}
+      >
+        Next
+      </button>
+    </div>
+  );
+};`,
+		},
+		{
+			type: 'code',
+			language: 'jsx',
+			value: `// Connect everything
+export default function ProductExplorer({ products }) {
+  const {
+    handleChange,
+    paginatedProducts,
+    search,
+    clear,
+    currentPage,
+    totalPages,
+    setCurrentPage,
+    filteredProducts,
+  } = useProductExplorer(products);
+
+  return (
+    <>
+      <ProductCard
+        products={paginatedProducts}
+        search={search}
+        handleChange={handleChange}
+      />
+
+      {!filteredProducts.length && <p>No products found</p>}
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        setCurrentPage={setCurrentPage}
+      />
+
+      <button onClick={clear}>Clear</button>
+    </>
+  );
+}
+  
+const ProductCard = ({ products, search, handleChange }) => {
+  return (
+    <>
+      <FilterControls
+        search={search}
+        handleChange={handleChange}
+      />
+      {products.length > 0 ? (
+        <ProductList products={products} />
+      ) : (
+        <p>No products found</p>
+      )}
+      <p>Showing {products.length} products on this page</p>
+    </>
+  );
+};
+
+const FilterControls = ({ search, handleChange }) => {
+  return (
+    <input
+      type="text"
+      placeholder="Search products..."
+      value={search}
+      onChange={handleChange}
+    />
+  );
+};
+
+const ProductList = ({ products }) => {
+  return (
+    <ul>
+      {products.map((p) => (
+        <li key={p.id}>
+          {p.name} - {p.price} - {p.category}
+        </li>
+      ))}
+    </ul>
+  );
+};`,
+		},
+		{
+			type: 'rich-text',
+			parts: [
+				{
+					text: 'Why do we call setCurrentPage(1) when the search changes?\n',
+					bold: true,
+					color: '#ef7e1b',
+				},
+				{
+					text: `We reset the page state to 1 when the search changes.
+Why? Imagine:
+- You are on page 4.
+- You search for "Laptop".
+- Only 2 pages of results now exist.
+If you remain on page 4, you'll see an empty list even though matching products exist.
+So we reset to page 1 to show the beginning of the new filtered results.\n\n`,
+				},
+				{
+					text: 'What does Math.ceil() do?\n',
+					bold: true,
+					color: '#ef7e1b',
+				},
+				{
+					text: `Math.ceil() rounds a number up to the nearest whole number.
+          
+ If you have 11 products and display 5 per page:
+totalPages = [ 11 / 5 ] = 3
+
+The third page contains just one product.
+Without Math.ceil(), using Math.floor() would incorrectly give you only 2 pages.\n\n`,
+				},
+				{
+					text: 'Why do we use slice() instead of splice()?\n',
+					bold: true,
+					color: '#ef7e1b',
+				},
+				{
+					text: `slice()	Returns a copy of part of an array, it does not mutate the original.
+splice()	Removes, replaces, or inserts elements. Mutates the original array.
+
+Using splice() would modify the original array, which is something we generally want to avoid with React state.`,
+				},
+			],
 		},
 	],
 };
