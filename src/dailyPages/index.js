@@ -15,6 +15,9 @@ import { day14 } from './day-14';
 import { day15 } from './day-15';
 import { day16 } from './day-16';
 import { day17 } from './day-17';
+import { day18 } from './day-18';
+import { day19 } from './day-19';
+import { day20 } from './day-20';
 
 export const pages = [
 	day1,
@@ -34,4 +37,7 @@ export const pages = [
 	day15,
 	day16,
 	day17,
+	day18,
+	day19,
+	day20,
 ];
